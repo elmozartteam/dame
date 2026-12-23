@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buat Dame</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Caveat,"Comic Sans MS",cursive;background:#4a0618;color:#4a1a2c}
+section{display:none;min-height:100vh;min-height:100dvh;padding:24px 16px;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;background-size:cover;background-position:center}
+section.on{display:flex}
+#home,#kunci{background-image:url(homepage.jpeg)}
+#surat{background-image:url(page-surat.jpeg)}
+#bunga{background-image:url(page-bunga.jpeg)}
+#bukan{background-image:url(page-tambahan.jpeg);background-position:45% center;justify-content:flex-start;padding-top:10vh}
+h1{font-size:clamp(2.6rem,11vw,5rem);color:#fff;text-shadow:0 3px 12px #6b0f30}
+button{font:700 1.4rem Caveat,cursive;padding:10px 26px;border:3px solid #8a1f45;border-radius:40px;background:#fff;color:#8a1f45;cursor:pointer}
+.pilih{display:flex;flex-direction:column;gap:14px}
+.kertas{background:rgba(255,250,246,.93);border-radius:14px;padding:28px 22px;width:min(560px,100%);font-size:1.35rem;line-height:1.45;text-align:left}
+.kertas p+p{margin-top:14px}
+.foto{display:flex;justify-content:center;align-items:flex-end;gap:12px;width:min(560px,100%)}
+.foto img{height:clamp(200px,42vh,340px);max-width:48%;object-fit:contain;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 4px 8px #0005)}
+#mekar{width:min(100%,50vh);aspect-ratio:9/16;border-radius:16px;box-shadow:0 10px 30px #0006}
+h2{font:700 2.3rem "Dancing Script",cursive;margin-bottom:12px}
+.kertas{font-size:1.55rem;font-weight:500}
+#pw{font:1.3rem sans-serif;padding:10px 16px;border:3px solid #8a1f45;border-radius:40px;text-align:center;width:min(300px,100%)}
+#salah{color:#fff;font-size:1.5rem;text-shadow:0 2px 6px #000}
+#bukan h1{font-size:clamp(3.5rem,17vw,9rem);font-family:Impact,"Arial Black",sans-serif;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+</style>
+</head>
+<body>
+<section id="home" class="on">
+  <h1>are u dame?</h1>
+  <div class="pilih">
+    <button onclick="yes()">yes, i am</button>
+    <button onclick="go('bukan')">no, who is dame</button>
+  </div>
+</section>
+
+<section id="kunci">
+  <h1>password?</h1>
+  <input id="pw" type="password" aria-label="Password" autocomplete="off" onkeydown="if(event.key==='Enter')buka()">
+  <button onclick="buka()">buka</button>
+  <p id="salah" role="alert"></p>
+</section>
+
+<section id="surat">
+  <div class="foto"><img src="dame1.png" alt="Foto Dame 1"><img src="dame2.png" alt="Foto Dame 2"></div>
+  <div class="kertas" id="isi"></div>
+  <button onclick="go('bunga')">ada satu lagi buat lu</button>
+</section>
+
+<section id="bunga">
+  <video id="mekar" src="bunga.mp4" muted playsinline preload="auto"></video>
+</section>
+
+<section id="bukan"><h1>GET OUTTTT</h1></section>
+
+<audio id="lagu" src="count-on-me.mp3" loop preload="auto"></audio>
+<script>
+const DATA={salt:"/NjPGFEOk3RZ4dLxrpuzcw==",iv:"n8bMgAV2uoJXoZKs",teks:"OFHW6iGxuiRgdYJca7PWX8PLJruVs3i5ySJfQY7/rqqSUP8gep+verzehUHZcb1Xln33lUM3OUMhEkcKjFN9ROyTOyhpdRQDT5jvwAaLFyb28ZfppJqJtViGnl5BIf3Tj0cX4t+oPUORC5TCWuAngRZ1PZUD94LPQxKg+Beck42FfijesNgtmZULijFCLt+Cq5ZQ0RzUuOmJoPNZglP5Hk8Pc/OXSIuGGwaGAeXEl2FCEkBx870HMOwcEfCOLAVwLLhp3CZTQ4jMqJd2ikIrCnv9WOUcKfjG9wg30rHbJwrKTg2lUibmT+S84PWLpCT5mKEVnWXLTP7Y7P2/f3tQ9Gp9KPb4xRn6PBEaf+S4iaWBeB3D2Zbps2Zt/047Mj+5jzd3c92wNwOsIpMaYNz3ZQdgR/7EVRZt/3hxHMS8IEwm15XwMeNT/djvmwpjHr9nkyEaG6Vab6xSTSeeTP/qY90QjGo0XKSCB8jBB1jOMGJkGEj2bfsCPRtVjztWCtBtViu23SSc99X+A1lDuAeox6kMShzoDdv+b0IQpJUP1X/sPtTQyKd48TFaenVt7mKr9bncm6DKWHUrMt340TzkYL3nLGKdM3sgWA=="};
+const bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const lagu=document.getElementById('lagu');
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  scrollTo(0,0);
+  if(id==='bunga'){
+    const v=document.getElementById('mekar');
+    v.currentTime=0;
+    v.play().catch(()=>{v.controls=true});
+  }
+}
+function yes(){go('kunci')}
+async function buka(){
+  lagu.play().catch(()=>{});
+  try{
+    const bahan=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
+    const kunci=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(DATA.salt),iterations:200000,hash:'SHA-256'},bahan,{name:'AES-GCM',length:256},false,['decrypt']);
+    const hasil=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(DATA.iv)},kunci,bytes(DATA.teks));
+    document.getElementById('isi').innerHTML=new TextDecoder().decode(hasil);
+    go('surat');
+  }catch(e){
+    lagu.pause();
+    lagu.currentTime=0;
+    document.getElementById('salah').textContent='password salah, coba lagi';
+  }
+}
+</script>
+</body>
+</html>
